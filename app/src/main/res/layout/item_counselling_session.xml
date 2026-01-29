@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="1dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <!-- Left Side: Student Info -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvStudentName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Charlie Brown"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1A202C"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Courses requiring attention:"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#718096"
+                android:layout_marginTop="8dp"/>
+
+            <LinearLayout
+                android:id="@+id/coursesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tvRiskReason"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="General Request Reason"
+                android:textSize="11sp"
+                android:textColor="#718096"
+                android:layout_marginTop="6dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <!-- Right Side: Action Buttons -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_marginStart="8dp">
+
+            <Button
+                android:id="@+id/btnReject"
+                android:layout_width="80dp"
+                android:layout_height="32dp"
+                android:text="Reject"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_chip_red"
+                android:textAllCaps="false"/>
+
+            <Button
+                android:id="@+id/btnApprove"
+                android:layout_width="80dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="8dp"
+                android:text="APPROVE"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_primary_button"
+                android:textAllCaps="true"/>
+
+            <!-- Additional buttons for other states (hidden by default) -->
+            <Button
+                android:id="@+id/btnComplete"
+                android:layout_width="100dp"
+                android:layout_height="32dp"
+                android:text="Complete"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_chip_green"
+                android:textAllCaps="false"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Status badge for completed/rejected -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:text="COMPLETED"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="3dp"
+        android:background="@drawable/bg_chip_green"
+        android:visibility="gone"/>
+
+</androidx.cardview.widget.CardView>

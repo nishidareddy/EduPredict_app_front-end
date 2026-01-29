@@ -1,0 +1,45 @@
+<?php
+/**
+ * Direct DB verification for clear_rejected logic
+ */
+require_once 'db.php';
+
+$mentor_id = 777;
+$student_id = 1;
+
+echo "--- DIRECT DB VERIFICATION ---\n";
+
+// 1. Cleanup & Setup
+$conn->query("DELETE FROM counselling_sessions WHERE mentor_id = $mentor_id");
+$conn->query("INSERT INTO counselling_sessions (student_id, mentor_id, request_reason, status) VALUES ($student_id, $mentor_id, 'Rejected Test', 'rejected')");
+$conn->query("INSERT INTO counselling_sessions (student_id, mentor_id, request_reason, status) VALUES ($student_id, $mentor_id, 'Pending Test', 'pending')");
+
+$initial_count = $conn->query("SELECT * FROM counselling_sessions WHERE mentor_id = $mentor_id")->num_rows;
+echo "Initial count for mentor $mentor_id: $initial_count (Expected 2)\n";
+
+// 2. Execute the EXACT query from counselling.php
+$stmt = $conn->prepare("DELETE FROM counselling_sessions WHERE mentor_id = ? AND status = 'rejected'");
+$stmt->bind_param("i", $mentor_id);
+$stmt->execute();
+$deleted = $stmt->affected_rows;
+
+echo "Deleted rows: $deleted (Expected 1)\n";
+
+// 3. Verify
+$remaining_count = $conn->query("SELECT * FROM counselling_sessions WHERE mentor_id = $mentor_id")->num_rows;
+$rejected_count = $conn->query("SELECT * FROM counselling_sessions WHERE mentor_id = $mentor_id AND status = 'rejected'")->num_rows;
+$pending_count = $conn->query("SELECT * FROM counselling_sessions WHERE mentor_id = $mentor_id AND status = 'pending'")->num_rows;
+
+echo "Remaining count: $remaining_count (Expected 1)\n";
+echo "Rejected remaining: $rejected_count (Expected 0)\n";
+echo "Pending remaining: $pending_count (Expected 1)\n";
+
+if ($deleted === 1 && $rejected_count === 0 && $pending_count === 1) {
+    echo "\nSUCCESS: Clear rejected logic is perfect.\n";
+} else {
+    echo "\nFAILURE: Logic mismatch.\n";
+}
+
+// Cleanup
+$conn->query("DELETE FROM counselling_sessions WHERE mentor_id = $mentor_id");
+?>

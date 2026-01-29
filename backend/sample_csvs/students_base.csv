@@ -1,0 +1,11 @@
+reg_no,name,department,year,phone,email,parent_phone,parent_email
+STU001,Student One,CSE,3,9999999001,stu001@test.com,8888888001,parent001@test.com
+STU002,Student Two,CSE,3,9999999002,stu002@test.com,8888888002,parent002@test.com
+STU003,Student Three,CSE,3,9999999003,stu003@test.com,8888888003,parent003@test.com
+STU004,Student Four,CSE,3,9999999004,stu004@test.com,8888888004,parent004@test.com
+STU005,Student Five,CSE,3,9999999005,stu005@test.com,8888888005,parent005@test.com
+STU006,Student Six,CSE,3,9999999006,stu006@test.com,8888888006,parent006@test.com
+STU007,Student Seven,CSE,3,9999999007,stu007@test.com,8888888007,parent007@test.com
+STU008,Student Eight,CSE,3,9999999008,stu008@test.com,8888888008,parent008@test.com
+STU009,Student Nine,CSE,3,9999999009,stu009@test.com,8888888009,parent009@test.com
+STU010,Student Ten,CSE,3,9999999010,stu010@test.com,8888888010,parent010@test.com

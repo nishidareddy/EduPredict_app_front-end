@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FDF8F3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="32dp">
+
+        <!-- Login Title -->
+        <TextView
+            android:id="@+id/tvLoginTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Login"
+            android:textColor="#1A202C"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Graduation Cap Icon -->
+        <ImageView
+            android:id="@+id/ivGraduationCap"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:src="@drawable/ic_graduation_cap"
+            android:contentDescription="Graduation Cap"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EduPredict"
+            android:textColor="#1E88E5"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- App Subtitle -->
+        <TextView
+            android:id="@+id/tvAppSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AI-Assisted Student Retention &amp; Counselling"
+            android:textColor="#718096"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:layout_marginBottom="40dp"/>
+
+        <!-- College Registration ID Input -->
+        <EditText
+            android:id="@+id/etRegistrationId"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_input_field"
+            android:hint="College  Registration ID"
+            android:textColorHint="#718096"
+            android:textColor="#1A202C"
+            android:textSize="16sp"
+            android:inputType="text"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:importantForAutofill="no"
+            tools:ignore="TouchTargetSizeCheck"/>
+
+        <!-- Password Input -->
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_input_field"
+            android:hint="Password"
+            android:textColorHint="#718096"
+            android:textColor="#1A202C"
+            android:textSize="16sp"
+            android:inputType="textPassword"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginBottom="32dp"
+            android:importantForAutofill="no"
+            tools:ignore="TouchTargetSizeCheck"/>
+
+        <!-- Login Button -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_login_button"
+            android:text="LOGIN"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Access Restricted Notice -->
+        <TextView
+            android:id="@+id/tvAccessNotice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Access restricted to authorized users"
+            android:textColor="#3B82F6"
+            android:textSize="14sp"/>
+
+    </LinearLayout>
+
+</ScrollView>

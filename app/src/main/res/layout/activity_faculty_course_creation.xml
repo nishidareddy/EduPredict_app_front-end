@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Top White Area with Handle -->
+    <View
+        android:id="@+id/dragHandleArea"
+        android:layout_width="0dp"
+        android:layout_height="100dp"
+        android:background="#FFFFFF"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:background="@drawable/bg_handle"
+        app:layout_constraintTop_toTopOf="@id/dragHandleArea"
+        app:layout_constraintBottom_toBottomOf="@id/dragHandleArea"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Content Card -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/dragHandleArea"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:text="Create New Course"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <!-- Course Code -->
+            <TextView
+                android:text="Course Code"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etCourseCode"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Enter course code"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_input"
+                android:inputType="text"
+                android:layout_marginTop="6dp"/>
+
+            <!-- Course Name -->
+            <TextView
+                android:text="Course Name"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_marginTop="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etCourseName"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Enter course name"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_input"
+                android:inputType="text"
+                android:layout_marginTop="6dp"/>
+
+            <!-- Slot -->
+            <TextView
+                android:text="Slot"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_marginTop="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etSlot"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="Enter slot (e.g., A, B, C)"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_input"
+                android:inputType="text"
+                android:layout_marginTop="6dp"/>
+
+            <!-- Start Date -->
+            <TextView
+                android:text="Start Date"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_marginTop="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etStartDate"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="dd-mm-yyyy"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_input"
+                android:focusable="false"
+                android:clickable="true"
+                android:layout_marginTop="6dp"/>
+
+            <!-- End Date -->
+            <TextView
+                android:text="End Date"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_marginTop="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/etEndDate"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="dd-mm-yyyy"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_input"
+                android:focusable="false"
+                android:clickable="true"
+                android:layout_marginTop="6dp"/>
+
+            <!-- Student Type -->
+            <TextView
+                android:text="Student Type"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:layout_marginTop="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <Spinner
+                android:id="@+id/spinnerStudentType"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_spinner"
+                android:layout_marginTop="6dp"/>
+
+            <!-- Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end|center_vertical"
+                android:layout_marginTop="24dp">
+
+                <TextView
+                    android:id="@+id/btnCancel"
+                    android:text="CANCEL"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#424242"
+                    android:padding="12dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <Button
+                    android:id="@+id/btnCreate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="CREATE COURSE"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <!-- Loading -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
