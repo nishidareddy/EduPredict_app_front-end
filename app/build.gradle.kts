@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace = "com.SIMATS.myapplication"
+    namespace = "com.SIMATS.EduPredict"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.SIMATS.myapplication"
+        applicationId = "com.SIMATS.EduPredict"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,6 +40,9 @@ dependencies {
     
     // Volley for network requests
     implementation("com.android.volley:volley:1.2.1")
+    
+    // Google Play Billing
+    implementation("com.android.billingclient:billing:6.1.0")
     
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
